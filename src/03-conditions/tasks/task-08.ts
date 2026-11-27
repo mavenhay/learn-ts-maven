@@ -27,3 +27,27 @@
  * 2. Implement the airline decision process.
  * 3. Display the correct message.
  */
+const passengerName: string = "Fajar Nugroho";
+const isOnlineCheckedIn: boolean = true;
+const cabinClass: string = "Economy";
+const baggageWeight: number = 24;
+const baggageLimit: number = 20;
+
+let message: string;
+
+if (!isOnlineCheckedIn) {
+    message = "Please complete online check-in first.";
+} else {
+    if (baggageWeight > baggageLimit) {
+        if (cabinClass === "Business") {
+            message = "Extra baggage allowed.";
+        } else {
+            message = "Additional baggage fee required.";
+        }
+    } else {
+        message = "Proceed to boarding pass printing.";
+    }
+}
+
+console.log("Passenger:", passengerName);
+console.log("Message:", message);

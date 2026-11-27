@@ -36,3 +36,31 @@ Student Tasks
 - Translate every business rule into conditional statements.
 - Display the final machine status.
  */
+const isPoweredOn: boolean = true;
+const temperature: number = 95;
+const isHighVibration: boolean = false;
+const productionSpeed: number = 92;
+const temperatureLimit: number = 90;
+const minimumSpeed: number = 80;
+
+let status: string;
+
+if (!isPoweredOn) {
+    status = "Machine Offline";
+} else {
+    if (temperature > temperatureLimit) {
+        if (isHighVibration) {
+            status = "Emergency Shutdown";
+        } else {
+            status = "Cooling Required";
+        }
+    } else {
+        if (productionSpeed < minimumSpeed) {
+            status = "Performance Warning";
+        } else {
+            status = "Machine Operating Normally";
+        }
+    }
+}
+
+console.log("Machine Status:", status);
