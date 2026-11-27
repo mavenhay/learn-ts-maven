@@ -26,7 +26,7 @@ type Employee = {
     salary: number
     performance: number
 }
-type PERFORMANCE_STATUS = "Exceeds Expectations" | "Meets Expectations" | "Needs Improvement"
+type PERFORMANCE_STATUS = "Exceeds Expectations" | "Meets Expectations" | "Needs Improvement" | "Unsatisfactory"
 type EMPLOYEE_BONUS = Employee & { bonus: number }
 type EMPLOYEE_PERFORMANCE = Employee & { status: PERFORMANCE_STATUS }
 
@@ -38,20 +38,30 @@ const employees: Employee[] = [
     { name: "Eka", salary: 8000000, performance: 69 }
 ];
 
+function logic<T>(selectedEmployee: Employee,...args:T[]):T {
+    let a:T;
+    if (selectedEmployee.performance>=90) a=args[0];
+    else if (selectedEmployee.performance>=80) a=args[1];
+    else if (selectedEmployee.performance>=70) a=args[2];
+    else a=args[3];
+    return a
+}
 
-function calculateFinalSalary(selectedEmployee: Employee): EMPLOYEE_BONUS {
+function calculateFinalSalary(selectedEmployee: Employee,func: (emp:Employee, ...args:number[])=>number): EMPLOYEE_BONUS {
     // implementation: this function return employee data with bonus and updated final salary
-    return;
+    return {...selectedEmployee, bonus:func(selectedEmployee, 0.15*selectedEmployee.salary,0.10*selectedEmployee.salary,0.05*selectedEmployee.salary,0)};
 }
-function getPerformanceStatus(selectedEmployee: Employee): EMPLOYEE_PERFORMANCE {
-    return;
+function getPerformanceStatus(selectedEmployee: Employee, func: (emp:Employee, ...args:PERFORMANCE_STATUS[])=>PERFORMANCE_STATUS): EMPLOYEE_PERFORMANCE {
+    return {...selectedEmployee, status:func(selectedEmployee, "Exceeds Expectations","Meets Expectations","Needs Improvement","Unsatisfactory")};
 }
 
-function employeeProcess<T>(
+function employeeProcess<T,U>(
     arr: Employee[],
-    callback: (employee: Employee) => T
-): T[] {
-    return;
+    callback: (employee: Employee,func: (emp:Employee, ...args:T[])=>T) => U
+): U[] {
+    let a:U[] = [];
+    arr.forEach((e)=>a.push(callback(e, logic)));
+    return a;
 }
 
 const employeeWithFinalSalary = employeeProcess(employees, calculateFinalSalary)

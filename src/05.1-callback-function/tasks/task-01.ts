@@ -5,10 +5,7 @@
  * For example, when a student successfully registers for a course, the system can display a registration message.
  */
 
-function registerStudent(
-    studentName: string,
-    callback: (name: string) => void
-): void {
+function registerStudent(studentName: string,callback: (name: string) => void): void {
     console.log(`Registering ${studentName}...`);
 
     callback(studentName);

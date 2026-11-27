@@ -7,7 +7,20 @@
  * 4. Calculate the total revenue from completed orders.
  * 5. Find all products that have been purchased.
  */
-const orders = [
+type Item = {
+    product: string;
+    price: number;
+    quantity: number;
+};
+
+type Order = {
+    id: number;
+    customer: string;
+    status: string;
+    items: Item[];
+};
+
+const orders: Order[] = [
     {
         id: 101,
         customer: "Andi",
@@ -35,3 +48,32 @@ const orders = [
         ],
     },
 ];
+
+const completedOrders = orders.filter((order) => order.status === "completed");
+
+const orderTotals = completedOrders.map((order) => {
+    const total = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    return { id: order.id, customer: order.customer, total: total };
+});
+
+const topCustomer = orderTotals.reduce((top, current) => {
+    return current.total > top.total ? current : top;
+});
+
+const totalRevenue = orderTotals.reduce((sum, order) => sum + order.total, 0);
+
+const purchasedProducts: string[] = [];
+
+for (const order of completedOrders) {
+    for (const item of order.items) {
+        if (!purchasedProducts.includes(item.product)) {
+            purchasedProducts.push(item.product);
+        }
+    }
+}
+
+console.log("Completed Orders:", completedOrders);
+console.log("Order Totals:", orderTotals);
+console.log("Top Customer:", topCustomer.customer, "-", topCustomer.total);
+console.log("Total Revenue:", totalRevenue);
+console.log("Purchased Products:", purchasedProducts);
